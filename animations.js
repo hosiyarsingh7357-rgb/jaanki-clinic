@@ -48,7 +48,7 @@
   animateGlow();
 
   // Grow glow on interactive elements
-  const interactiveSelectors = 'a, button, .glass-card, .service-card, .btn, .qr-chip';
+  const interactiveSelectors = 'a, button, .glass-card, .service-card, .btn, .qr-chip, .facility-item';
 
   document.addEventListener('mouseover', (e) => {
     if (e.target.closest(interactiveSelectors)) {
@@ -136,7 +136,7 @@
   const SCALE_MAX = 1.03;
 
   const tiltTargets = document.querySelectorAll(
-    '.service-card, .testimonial-card, .stat-card, .contact-item'
+    '.service-card, .testimonial-card, .stat-card, .contact-item, .facility-item'
   );
 
   tiltTargets.forEach((card) => {
@@ -290,7 +290,7 @@
 (function initDirectionalReveal() {
   // Add stagger delay CSS custom property to each .reveal child
   document.querySelectorAll(
-    '.services-grid, .why-features, .stats-grid, .testimonials-grid, .contact-info'
+    '.services-grid, .why-features, .stats-grid, .testimonials-grid, .contact-info, .facilities-grid'
   ).forEach((parent) => {
     Array.from(parent.children).forEach((child, i) => {
       child.style.setProperty('--stagger', `${i * 90}ms`);

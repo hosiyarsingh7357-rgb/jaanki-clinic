@@ -112,13 +112,25 @@ contactForm.addEventListener('submit', (e) => {
   }
 
   const concernLabels = {
-    acne: 'Acne / Pimples',
-    hair: 'Hair Fall / Baldness',
-    laser: 'Laser Hair Removal',
-    pigmentation: 'Pigmentation / Dark Spots',
-    skin: 'Skin Rejuvenation',
-    allergy: 'Skin Allergy / Infection',
-    other: 'Other',
+    hydrafacial: 'Hydrafacial',
+    carbon_peel: 'Carbon Laser Peel',
+    chemical_peel: 'Chemical Peel',
+    vampire_facial: 'Vampire Facial',
+    prp: 'PRP Therapy',
+    cosmetic: 'Cosmetic Dermatology',
+    mesotherapy: 'Mesotherapy',
+    skin_care: 'Comprehensive Skin Care',
+    laser_hair: 'Laser Hair Removal',
+    laser_tattoo: 'Laser Tattoo Removal',
+    rf_ablator: 'Radiofrequency Ablator',
+    acne_scar: 'Acne Scar Removal',
+    vitiligo: 'Vitiligo Treatment',
+    fungal: 'Fungal Infection Care',
+    urticaria: 'Urticaria Relief',
+    allergy: 'Skin Allergy Care',
+    hair_care: 'Advanced Hair Care',
+    nail_fall: 'Nail Fall Treatment',
+    other: 'Other Concern',
   };
 
   let text = `Hello, I would like to book an appointment at Jaanki Skin & Laser Clinic.\n\n`;

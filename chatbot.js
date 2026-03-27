@@ -15,7 +15,7 @@ const CLINIC = {
   location: 'Opposite LIC Office, near Vivekanand Hospital, Bhadra, Rajasthan – 335501',
   timings: 'Open daily — 10:00 AM to 5:00 PM',
   rating: '5⭐',
-  specialties: ['Acne & Skin Treatment', 'Laser Hair Removal', 'Hair Loss Solutions', 'Pigmentation Treatment', 'Skin Rejuvenation', 'Allergy & Infection Care'],
+  specialties: ['Acne Treatment', 'Laser Hair Removal', 'Hair Loss Solutions', 'Pigmentation & Melasma', 'Skin Rejuvenation', 'Allergy & Infection Care', 'Hydrafacial', 'Carbon & Chemical Peels', 'PRP Therapy', 'Tattoo & Acne Scar Removal', 'Vitiligo & Fungal Care', 'Nail Fall Care', 'Radiofrequency Ablator', 'Vampire Facial', 'Mesotherapy'],
 };
 
 // ── Intent Patterns ─────────────────────────────────────────
@@ -24,8 +24,48 @@ const INTENTS = [
     id: 'greeting',
     patterns: ['hello', 'hi', 'hey', 'namaste', 'namaskar', 'good morning', 'good afternoon', 'good evening', 'start'],
     response: () => ({
-      text: `Namaste! 🙏 Welcome to **${CLINIC.name}**.\n\nI'm your virtual assistant. How can I help you today? You can ask me about skin problems, hair issues, laser treatments, or clinic information.`,
-      quickReplies: ['🧴 Acne Problem', '💆 Hair Fall', '⚡ Laser Treatment', '📍 Location & Timings'],
+      text: `Namaste! 🙏 Welcome to **${CLINIC.name}**.\n\nI'm your virtual assistant. How can I help you today? You can ask me about skin problems, hair issues, advanced laser treatments, or clinic information.`,
+      quickReplies: ['✨ Hydrafacial', '🧴 Acne Problem', '💆 Hair Fall', '💉 PRP Therapy', '📍 Location & Timings'],
+    }),
+  },
+  {
+    id: 'hydrafacial',
+    patterns: ['hydrafacial', 'hydra facial', 'glow facial', 'deep clean', 'skin hydration', 'rejuvenation facial'],
+    response: () => ({
+      text: `Our **Hydrafacial** is a premium treatment for instant glow and deep cleansing! 💧✨\n\nIt effectively:\n• Removes dead skin & impurities\n• Deeply hydrates & nourishes\n• Improves skin texture & tone\n• Reduces fine lines\n\nPerfect for special occasions or regular skin maintenance. Would you like to check availability?`,
+      quickReplies: ['📅 Book Now', '📞 Call Now', '❓ Other Concerns'],
+    }),
+  },
+  {
+    id: 'prp',
+    patterns: ['prp', 'platelet rich plasma', 'mesotherapy', 'hair regrowth', 'hair injection', 'skin rejuvenation injection'],
+    response: () => ({
+      text: `**PRP Therapy** is one of our most advanced treatments for hair and skin! 💉💆\n\n• **For Hair:** Stimulates natural hair growth and improves hair density.\n• **For Skin:** Also known as the "Vampire Facial" — it uses your natural growth factors for rejuvenation.\n\nIt is safe, natural, and highly effective. Consult our doctor to see if PRP is right for you.`,
+      quickReplies: ['📅 Book Consultation', '📞 Call Now', '❓ Other Concerns'],
+    }),
+  },
+  {
+    id: 'peels',
+    patterns: ['peel', 'chemical peel', 'carbon peel', 'carbon laser peel', 'skin peel', 'glycolic peel', 'salicylic peel'],
+    response: () => ({
+      text: `We offer advanced **Chemical & Carbon Laser Peels** to resurface and refresh your skin! 🧴🌚\n\n• **Carbon Laser Peel:** Best for oil control, large pores, and instant brightness.\n• **Chemical Peels:** Customised for acne, pigmentation, or skin smoothing.\n\nThese treatments give a fresh start to your skin with minimal downtime.`,
+      quickReplies: ['📅 Book Appointment', '📞 Call Now', '❓ Other Concerns'],
+    }),
+  },
+  {
+    id: 'tattoo_scar',
+    patterns: ['tattoo', 'tattoo removal', 'laser tattoo', 'scar', 'acne scar', 'scars', 'rf ablator', 'radiofrequency', 'skin resurfacing'],
+    response: () => ({
+      text: `We use state-of-the-art technology for **Tattoo & Scar Removal**! 🪄🚫\n\n• **Laser Tattoo Removal:** Safe and effective reduction of ink pigments.\n• **Acne Scar Removal:** Advanced resurfacing to smooth out pitted or raised scars.\n• **Radiofrequency (RF) Ablator:** For precise removal of skin growths and resurfacing.\n\nNumber of sessions depends on the area and depth of the scar or tattoo.`,
+      quickReplies: ['📅 Book Evaluation', '📞 Call Now', '❓ Other Concerns'],
+    }),
+  },
+  {
+    id: 'specialized_medical',
+    patterns: ['vitiligo', 'white patch', 'white patches', 'fungal', 'fungus', 'itch', 'nail', 'nail fall', 'nail problem', 'urticaria'],
+    response: () => ({
+      text: `We provide specialized care for chronic and medical skin/nail conditions. 🛡️🩺\n\nOur expertise includes:\n• **Vitiligo Care:** Advanced protocols for white patch management.\n• **Fungal Infection:** Effective treatment for stubborn skin & nail fungus.\n• **Nail Fall Care:** Diagnosis and nutrition-based hair/nail restoration.\n• **Urticaria & Allergy:** Long-term relief from hives and chronic itching.\n\nPlease visit for a clinical evaluation by our doctors.`,
+      quickReplies: ['📅 Book Appointment', '📞 Call Now', '📍 Get Location'],
     }),
   },
   {
@@ -162,7 +202,10 @@ const QR_ACTIONS = {
   '📍 Location & Timings': () => triggerIntent('location'),
   '❓ Other Concerns': () => showBotResponse({ text: 'Of course! Feel free to ask about any skin, hair, or laser concern. What would you like to know? 😊', quickReplies: ['🧴 Acne Problem', '💆 Hair Fall', '⚡ Laser Treatment', '📍 Location & Timings'] }),
   '❓ More Questions': () => showBotResponse({ text: 'Sure! What else would you like to know? 😊', quickReplies: ['🧴 Skin Problems', '💆 Hair Issues', '⚡ Laser Treatments', '📍 Location & Timings'] }),
+  '✨ Hydrafacial': () => triggerIntent('hydrafacial'),
+  '💉 PRP Therapy': () => triggerIntent('prp'),
   '📅 Book Now': () => window.open('https://wa.me/919257722664?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.', '_blank'),
+  '📅 Book Evaluation': () => window.open('https://wa.me/919257722664?text=Hello%2C%20I%20would%20like%20to%20book%20an%20evaluation%20for%20tattoo/scars.', '_blank'),
 };
 
 // ── DOM References ──────────────────────────────────────────
@@ -172,6 +215,7 @@ const chatClose = document.getElementById('chat-close');
 const chatMessages = document.getElementById('chat-messages');
 const chatInput = document.getElementById('chat-input');
 const chatSend = document.getElementById('chat-send');
+const chatSuggestions = document.getElementById('chat-suggestions');
 
 let chatOpen = false;
 let welcomeSent = false;
@@ -314,6 +358,40 @@ chatSend.addEventListener('click', sendMessage);
 chatInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') sendMessage();
 });
+
+// ── Automatic Suggestions ──────────────────────────────────
+chatInput.addEventListener('input', () => {
+  const val = chatInput.value.toLowerCase().trim();
+  
+  if (val.length < 1) {
+    chatSuggestions.classList.remove('active');
+    return;
+  }
+
+  const matches = CLINIC.specialties.filter(s => s.toLowerCase().includes(val));
+  
+  if (matches.length > 0) {
+    renderSuggestions(matches);
+    chatSuggestions.classList.add('active');
+  } else {
+    chatSuggestions.classList.remove('active');
+  }
+});
+
+function renderSuggestions(matches) {
+  chatSuggestions.innerHTML = '';
+  matches.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'suggestion-chip';
+    btn.innerHTML = escapeHtml(m);
+    btn.onclick = () => {
+      chatInput.value = m;
+      sendMessage();
+      chatSuggestions.classList.remove('active');
+    };
+    chatSuggestions.appendChild(btn);
+  });
+}
 
 // ── Helpers ─────────────────────────────────────────────────
 function scrollToBottom() {
