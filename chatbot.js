@@ -15,6 +15,8 @@ const CLINIC = {
   location: 'Opposite LIC Office, near Vivekanand Hospital, Bhadra, Rajasthan – 335501',
   timings: 'Open daily — 10:00 AM to 5:00 PM',
   rating: '5⭐',
+  instagram: 'https://www.instagram.com/jaankiskinandlaserclinic/',
+  facebook: 'https://www.facebook.com/p/Jaanki-Skin-and-Laser-Clinic-100083057814507/',
   specialties: ['Acne Treatment', 'Laser Hair Removal', 'Hair Loss Solutions', 'Pigmentation & Melasma', 'Skin Rejuvenation', 'Allergy & Infection Care', 'Hydrafacial', 'Carbon & Chemical Peels', 'PRP Therapy', 'Tattoo & Acne Scar Removal', 'Vitiligo & Fungal Care', 'Nail Fall Care', 'Radiofrequency Ablator', 'Vampire Facial', 'Mesotherapy'],
 };
 
@@ -180,6 +182,14 @@ const INTENTS = [
       quickReplies: ['📅 Book Appointment', '❓ More Questions'],
     }),
   },
+  {
+    id: 'social',
+    patterns: ['social', 'facebook', 'instagram', 'fb', 'ig', 'follow', 'online', 'connect', 'page', 'updates'],
+    response: () => ({
+      text: `Connect with us on social media for latest updates, results, and skin care tips! 📱✨\n\n📸 **Instagram:** [Visit Profile](${CLINIC.instagram})\n🔵 **Facebook:** [Visit Page](${CLINIC.facebook})\n\nFollow us to stay updated with our latest treatments and offers!`,
+      quickReplies: ['📸 Instagram', '🔵 Facebook', '📅 Book Appointment'],
+    }),
+  },
 ];
 
 // ── Quick Reply Action Map ──────────────────────────────────
@@ -206,6 +216,8 @@ const QR_ACTIONS = {
   '💉 PRP Therapy': () => triggerIntent('prp'),
   '📅 Book Now': () => window.open('https://wa.me/919257722664?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment.', '_blank'),
   '📅 Book Evaluation': () => window.open('https://wa.me/919257722664?text=Hello%2C%20I%20would%20like%20to%20book%20an%20evaluation%20for%20tattoo/scars.', '_blank'),
+  '📸 Instagram': () => window.open(CLINIC.instagram, '_blank'),
+  '🔵 Facebook': () => window.open(CLINIC.facebook, '_blank'),
 };
 
 // ── DOM References ──────────────────────────────────────────
